@@ -63,6 +63,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.4px;
+            cursor: pointer;
         }
 
         .brand small {
@@ -110,6 +111,137 @@
             padding: 0 18px;
         }
 
+        /* LANDING PAGE STYLES */
+        .landing-hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 34px auto 44px;
+            padding: 36px 24px;
+            background: linear-gradient(160deg, rgba(22, 34, 59, 0.9), rgba(16, 25, 45, 0.95));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+        }
+
+        .landing-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            color: var(--gold-bright);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .landing-hero h1 {
+            margin: 0 0 16px 0;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 900;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 15%, #fde047 65%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .landing-hero p {
+            margin: 0 auto 26px;
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 15.5px;
+            line-height: 1.6;
+        }
+
+        .landing-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .landing-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .feature-card {
+            background: linear-gradient(160deg, rgba(22, 34, 59, 0.92), rgba(16, 25, 45, 0.96));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .landing-highlights {
+            background: linear-gradient(150deg, #172540, #10192d);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .highlight-items {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .highlight-item strong {
+            display: block;
+            color: var(--gold-bright);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .highlight-item span {
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        /* EXISTING APP STYLES */
         .card {
             background: linear-gradient(160deg, rgba(22, 34, 59, 0.95), rgba(16, 25, 45, 0.98));
             border: 1px solid var(--border);
@@ -514,7 +646,10 @@
 <body>
 
 <header>
-    <div class="brand">GoldSilver VIP </div>
+    <div class="brand" onclick="handleBrandClick()">GoldSilver VIP</div>
+    <div id="guestHeaderActions">
+        <button class="btn btn-gold" onclick="showLogin()">Tizimga kirish</button>
+    </div>
     <div id="userInfo" class="hidden">
         <span id="userName" style="margin-right: 14px; font-size: 14px; color: var(--gold-bright); font-weight: 600;"></span>
         <button class="btn btn-logout" style="margin-right: 8px;" onclick="openPwModal()">Parolni o‘zgartirish</button>
@@ -531,18 +666,80 @@
 </div>
 
 <div class="container">
+    <!-- LANDING PAGE (Yangi kirgan foydalanuvchilar uchun) -->
+    <div id="landingBox">
+        <div class="landing-hero">
+            <div class="landing-badge">Zargarlik do‘konlari uchun maxsus ERP</div>
+            <h1>Oltin va kumush savdosini bitta tizimda aniq boshqaring</h1>
+            <p>
+                Daftar va murakkab jadvallardan voz keching. Proba va gramm bo‘yicha avtomatik narx hisoblash,
+                nasiya-qarzdorlar nazorati hamda oylik sof foyda hisobotlari — barchasi tezkor va xavfsiz tizimda.
+            </p>
+            <div class="landing-cta-group">
+                <button class="btn btn-gold" style="padding: 13px 28px; font-size: 15px;" onclick="showLogin()">Tizimga kirish →</button>
+            </div>
+        </div>
+
+        <div class="landing-features">
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Proba va gramm hisob-kitobi</h3>
+                <p>375, 585, 750 va 925 probalar uchun 1 gramm baza narxi asosida tannarx va har bir sotuvdan qolgan sof foydani avtomatik hisoblaydi.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📒</div>
+                <h3>Qarzdorlar va nasiya nazorati</h3>
+                <p>Nasiyaga berilgan mahsulotlarni mijoz telefoni bilan saqlang, qisman to‘lovlarni qabul qiling yoki bir tugma bilan qarzni to‘liq yoping.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Oylik kassa va foyda tahlili</h3>
+                <p>Istalgan oyni tanlab, sotilgan tovarlar soni, undirilgan qarzlar, kassaga tushgan umumiy pul va sof foydani real vaqtda ko‘ring.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Alohida do‘kon kabineti</h3>
+                <p>Har bir do‘kon egasi uchun alohida himoyalangan hisob. Ma'lumotlaringiz bulutli serverda saqlanadi va istalgan qurilmadan ochiladi.</p>
+            </div>
+        </div>
+
+        <div class="landing-highlights">
+            <div class="highlight-items">
+                <div class="highlight-item">
+                    <strong>Jonli kurslar</strong>
+                    <span>999 sof oltin, probalar va lom narxlari</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>Tezkor qidiruv</strong>
+                    <span>Mijoz ismi yoki telefoni bo‘yicha darhol topish</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>24/7 Kirish</strong>
+                    <span>Telefon, planshet va kompyuterda qulay ishlash</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="showLogin()">Ishni boshlash</button>
+        </div>
+    </div>
+
     <!-- LOGIN -->
-    <div id="loginBox" class="card" style="max-width: 420px; margin: 70px auto;">
-        <h3 class="card-title" style="margin-bottom: 6px;">Tizimga kirish</h3>
+    <div id="loginBox" class="card hidden" style="max-width: 420px; margin: 60px auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <h3 class="card-title">Tizimga kirish</h3>
+            <button type="button" class="btn btn-logout" style="padding: 5px 10px; font-size: 12px;" onclick="showLanding()">← Ortga</button>
+        </div>
         <p class="card-sub" style="margin-bottom: 16px;">Kalitni burang, kassa ochildi</p>
         <div style="display: flex; flex-direction: column; gap: 14px;">
             <div class="field">
                 <label>Telefon raqam</label>
-                <input id="loginPhone" placeholder="Telefon raqamingizni kiriting">
+                <input id="loginPhone" placeholder="Telefon raqamingizni kiriting" onkeydown="if(event.key==='Enter') login()">
             </div>
             <div class="field">
                 <label>Parol</label>
-                <input id="loginPass" type="password" placeholder="Parolni kiriting">
+                <input id="loginPass" type="password" placeholder="Parolni kiriting" onkeydown="if(event.key==='Enter') login()">
             </div>
             <button class="btn btn-gold" onclick="login()">Kirish</button>
             <div id="loginMsg" class="msg" style="color: var(--danger);"></div>
@@ -1077,6 +1274,40 @@
         return localStorage.getItem('role') === 'ROLE_ADMIN';
     }
 
+    /* LANDING / LOGIN VIEW SWITCHERS */
+    function showLanding() {
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('setupBox').classList.add('hidden');
+        document.getElementById('appBox').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        document.getElementById('userInfo').classList.add('hidden');
+        document.getElementById('guestHeaderActions').classList.remove('hidden');
+        document.getElementById('landingBox').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLogin(message) {
+        document.getElementById('landingBox').classList.add('hidden');
+        document.getElementById('setupBox').classList.add('hidden');
+        document.getElementById('appBox').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        document.getElementById('userInfo').classList.add('hidden');
+        document.getElementById('guestHeaderActions').classList.add('hidden');
+        document.getElementById('loginBox').classList.remove('hidden');
+        if (typeof message === 'string') {
+            document.getElementById('loginMsg').textContent = message;
+        }
+        document.getElementById('loginPhone').focus();
+    }
+
+    function handleBrandClick() {
+        if (getToken()) {
+            openMenu('home');
+        } else if (document.getElementById('setupBox').classList.contains('hidden')) {
+            showLanding();
+        }
+    }
+
     async function apiFetch(url, options) {
         const res = await fetch(url, options);
         if (res.status === 401) {
@@ -1284,18 +1515,23 @@
             const el = document.getElementById(id);
             if (el) el.textContent = '';
         });
-        document.getElementById('loginMsg').textContent = typeof message === 'string' ? message : '';
 
         closePwModal();
         closeTermModal();
-        document.getElementById('appBox').classList.add('hidden');
-        document.getElementById('navBar').classList.add('hidden');
-        document.getElementById('userInfo').classList.add('hidden');
-        document.getElementById('loginBox').classList.remove('hidden');
+
+        if (typeof message === 'string' && message) {
+            showLogin(message);
+        } else {
+            document.getElementById('loginMsg').textContent = '';
+            showLanding();
+        }
     }
 
     function showApp() {
+        document.getElementById('landingBox').classList.add('hidden');
         document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('setupBox').classList.add('hidden');
+        document.getElementById('guestHeaderActions').classList.add('hidden');
         document.getElementById('appBox').classList.remove('hidden');
         document.getElementById('navBar').classList.remove('hidden');
         document.getElementById('userInfo').classList.remove('hidden');
@@ -2079,7 +2315,9 @@
             const res = await fetch(API + '/api/auth/setup-status');
             const data = await readJson(res);
             if (res.ok && data && data.needsSetup) {
+                document.getElementById('landingBox').classList.add('hidden');
                 document.getElementById('loginBox').classList.add('hidden');
+                document.getElementById('guestHeaderActions').classList.add('hidden');
                 document.getElementById('setupBox').classList.remove('hidden');
             }
         } catch (_) {}
@@ -2164,6 +2402,7 @@
     if (getToken()) {
         showApp();
     } else {
+        showLanding();
         checkSetup();
     }
 </script>
