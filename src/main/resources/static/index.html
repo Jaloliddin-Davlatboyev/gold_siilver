@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldSilver VIP — Oltin &amp; Savdo Tizimi</title>
+    <style>
+        :root {
+            --bg: #080d18;
+            --bg-elevated: #0f172a;
+            --surface: #142038;
+            --surface-hover: #1b2b4a;
+            --input-bg: #0b1324;
+            --primary: #f8fafc;
+            --gold: #fbbf24;
+            --gold-bright: #fde047;
+            --gold-dim: rgba(251, 191, 36, 0.14);
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --success: #10b981;
+            --success-dim: rgba(16, 185, 129, 0.16);
+            --danger: #fb7185;
+            --danger-dim: rgba(251, 113, 133, 0.16);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: rgba(251, 191, 36, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background:
+                    radial-gradient(circle at 15% 0%, rgba(251, 191, 36, 0.08), transparent 40%),
+                    radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+                    var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.45;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0b1120 0%, #17223b 50%, #0b1120 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.4px;
+        }
+
+        .brand small {
+            -webkit-text-fill-color: var(--muted);
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        .nav-bar {
+            background: rgba(11, 17, 32, 0.92);
+            border-bottom: 1px solid #1e293b;
+            padding: 10px 28px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 9px 18px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.18s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--surface);
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--gold-dim);
+            color: var(--gold-bright);
+            border-color: rgba(251, 191, 36, 0.45);
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.14);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 26px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: linear-gradient(160deg, rgba(22, 34, 59, 0.95), rgba(16, 25, 45, 0.98));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .card-sub {
+            margin: 4px 0 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(150deg, #172540, #10192d);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #fde047, #d97706);
+        }
+
+        .stat-card.green::before { background: linear-gradient(180deg, #34d399, #059669); }
+        .stat-card.blue::before { background: linear-gradient(180deg, #38bdf8, #2563eb); }
+        .stat-card.red::before { background: linear-gradient(180deg, #fb7185, #e11d48); }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .proba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 14px;
+        }
+
+        .proba-box {
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            border-radius: 14px;
+            padding: 15px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.09), rgba(15, 23, 42, 0.92));
+            transition: transform 0.16s ease, border-color 0.16s ease;
+        }
+
+        .proba-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-bright);
+        }
+
+        .proba-box.lom {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(15, 23, 42, 0.92));
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .proba-box.lom:hover {
+            border-color: #34d399;
+        }
+
+        .proba-tag {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .proba-box.lom .proba-tag {
+            color: #34d399;
+        }
+
+        .proba-price {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .proba-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .quick-box {
+            border: 1px solid #263654;
+            border-radius: 14px;
+            padding: 16px;
+            background: var(--input-bg);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .quick-box:hover {
+            border-color: var(--gold);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+        }
+
+        .quick-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 15px;
+            color: var(--gold-bright);
+        }
+
+        .quick-box p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #2b3c5e;
+            border-radius: 10px;
+            font-size: 14px;
+            background: var(--input-bg);
+            color: var(--primary);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[readonly] {
+            background: #101a2e;
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+        }
+
+        .calc-summary {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: var(--input-bg);
+            border: 1px dashed rgba(251, 191, 36, 0.35);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .calc-summary strong {
+            color: var(--primary);
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #090e1a;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            color: #052e16;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .btn-success:hover {
+            filter: brightness(1.07);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fb7185, #e11d48);
+            color: #fff;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .btn-danger:hover {
+            filter: brightness(1.07);
+        }
+
+        .btn-logout {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid #2b3c5e;
+            padding: 8px 14px;
+        }
+
+        .btn-logout:hover {
+            background: var(--danger-dim);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--input-bg);
+            color: var(--muted);
+            font-weight: 700;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #263654;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            vertical-align: middle;
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: rgba(251, 191, 36, 0.03);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-gold { background: var(--gold-dim); color: var(--gold-bright); }
+        .badge-green { background: var(--success-dim); color: #34d399; }
+        .badge-red { background: var(--danger-dim); color: var(--danger); }
+
+        .hidden { display: none !important; }
+        .msg { margin-top: 12px; font-weight: 700; font-size: 14px; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: linear-gradient(160deg, #172540, #111b31);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 430px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.7);
+        }
+
+        .confirm-modal {
+            max-width: 450px;
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .confirm-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            flex-shrink: 0;
+            background: var(--gold-dim);
+            color: var(--gold-bright);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        .confirm-icon.danger {
+            background: var(--danger-dim);
+            color: var(--danger);
+            border-color: rgba(251, 113, 133, 0.35);
+        }
+
+        .confirm-body {
+            background: var(--input-bg);
+            border: 1px solid #243454;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            color: var(--text);
+            white-space: pre-line;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">GoldSilver VIP </div>
+    <div id="userInfo" class="hidden">
+        <span id="userName" style="margin-right: 14px; font-size: 14px; color: var(--gold-bright); font-weight: 600;"></span>
+        <button class="btn btn-logout" style="margin-right: 8px;" onclick="openPwModal()">Parolni o‘zgartirish</button>
+        <button class="btn btn-logout" onclick="logout()">Chiqish</button>
+    </div>
+</header>
+
+<div id="navBar" class="nav-bar hidden">
+    <button id="nav-home" class="nav-btn active" onclick="openMenu('home')">Bosh sahifa</button>
+    <button id="nav-sales" class="nav-btn" onclick="openMenu('sales')">Sotuvlar</button>
+    <button id="nav-debtors" class="nav-btn" onclick="openMenu('debtors')">Qarzdorlar</button>
+    <button id="nav-reports" class="nav-btn" onclick="openMenu('reports')">Hisobotlar</button>
+    <button id="nav-users" class="nav-btn hidden" onclick="openMenu('users')">Foydalanuvchilar</button>
+</div>
+
+<div class="container">
+    <!-- LOGIN -->
+    <div id="loginBox" class="card" style="max-width: 420px; margin: 70px auto;">
+        <h3 class="card-title" style="margin-bottom: 6px;">Tizimga kirish</h3>
+        <p class="card-sub" style="margin-bottom: 16px;">Kalitni burang, kassa ochildi</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field">
+                <label>Telefon raqam</label>
+                <input id="loginPhone" placeholder="998901234567">
+            </div>
+            <div class="field">
+                <label>Parol</label>
+                <input id="loginPass" type="password" placeholder="Parolni kiriting">
+            </div>
+            <button class="btn btn-gold" onclick="login()">Kirish</button>
+            <div id="loginMsg" class="msg" style="color: var(--danger);"></div>
+        </div>
+    </div>
+
+    <!-- BIRINCHI ADMIN (faqat baza bo'sh bo'lganda ko'rinadi) -->
+    <div id="setupBox" class="card hidden" style="max-width: 420px; margin: 70px auto;">
+        <h3 class="card-title" style="margin-bottom: 6px;">Birinchi admin yaratish</h3>
+        <p class="card-sub" style="margin-bottom: 16px;">Tizim yangi. Admin akkauntini yarating, u bazada saqlanadi. Bu forma faqat bir marta chiqadi.</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field">
+                <label>F.I.Sh</label>
+                <input id="setupName" placeholder="Admin" autocomplete="off">
+            </div>
+            <div class="field">
+                <label>Telefon raqam (login)</label>
+                <input id="setupPhone" placeholder="998901234567" autocomplete="off">
+            </div>
+            <div class="field">
+                <label>Parol (kamida 6 ta belgi)</label>
+                <input id="setupPass" type="password" autocomplete="new-password">
+            </div>
+            <div class="field">
+                <label>Parolni takrorlang</label>
+                <input id="setupPass2" type="password" autocomplete="new-password">
+            </div>
+            <button class="btn btn-gold" onclick="createFirstAdmin()">Admin yaratish</button>
+            <div id="setupMsg" class="msg" style="color: var(--danger);"></div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="appBox" class="hidden">
+
+        <!-- HOME PAGE -->
+        <div id="homePage">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">1 gr sof oltin (999)</div>
+                    <div id="spotGoldGramUzs" class="stat-value">Yuklanmoqda...</div>
+                    <div id="spotGoldMeta" class="stat-sub">texnosmart.uz/oltin dan olinmoqda...</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Umumiy savdo aylanmasi</div>
+                    <div id="statSalesSum" class="stat-value">0 so‘m</div>
+                    <div id="statSalesCount" class="stat-sub">0 ta sotilgan tovar</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-label">Faol qarzdorlar</div>
+                    <div id="statDebtorsCount" class="stat-value">0 nafar</div>
+                    <div id="statDebtorsSum" class="stat-sub">Jami qarz: 0 so‘m</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Probalar va Lom narxlari (1 gramm / so‘m)</h3>
+                        <p id="rateStatusText" class="card-sub">texnosmart.uz/oltin narxlari yangilanmoqda...</p>
+                    </div>
+                    <button class="btn btn-gold" onclick="loadGoldRates()">Kursni yangilash</button>
+                </div>
+
+                <div class="proba-grid">
+                    <div class="proba-box">
+                        <div class="proba-tag">375 Proba</div>
+                        <div id="price375" class="proba-price">—</div>
+                        <div class="proba-note">1 gramm baza narxi</div>
+                    </div>
+                    <div class="proba-box">
+                        <div class="proba-tag">585 Proba</div>
+                        <div id="price585" class="proba-price">—</div>
+                        <div class="proba-note">1 gramm baza narxi</div>
+                    </div>
+                    <div class="proba-box">
+                        <div class="proba-tag">750 Proba</div>
+                        <div id="price750" class="proba-price">—</div>
+                        <div class="proba-note">1 gramm baza narxi</div>
+                    </div>
+                    <div class="proba-box">
+                        <div class="proba-tag">925 Proba</div>
+                        <div id="price925" class="proba-price">—</div>
+                        <div class="proba-note">1 gramm baza narxi</div>
+                    </div>
+                    <div class="proba-box lom">
+                        <div class="proba-tag">Lom narxi (1 gr)</div>
+                        <div id="priceLom" class="proba-price">—</div>
+                        <div class="proba-note">Qabul / lom 1 gr narxi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 14px;">Tezkor bo‘limlar</h3>
+                <div class="quick-grid">
+                    <div class="quick-box" onclick="openMenu('sales')">
+                        <h4>Sotuvlar</h4>
+                        <p>Proba va gram kiriting, sotilgan summani yozing — savdo tayyor!</p>
+                    </div>
+                    <div class="quick-box" onclick="openMenu('debtors')">
+                        <h4>Qarzdorlar</h4>
+                        <p>Nasiyani yozib qo‘ying, keyin qisman yoki "Hammasini to‘lash" bilan yoping!</p>
+                    </div>
+                    <div class="quick-box" onclick="openMenu('reports')">
+                        <h4>Hisobotlar</h4>
+                        <p>Shu oy yoki boshqa oyni tanlab, sotilgan tovarlar, foyda va undirilgan qarzlarni ko‘ring!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALES PAGE -->
+        <div id="salesPage" class="hidden">
+            <div class="card">
+                <h3 id="saleFormTitle" class="card-title" style="margin-bottom: 16px;">Yangi sotilgan tovarni kiritish</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Mijoz ismi</label>
+                        <input id="sCustomer" placeholder="Masalan: Ali Valiyev">
+                    </div>
+                    <div class="field">
+                        <label>Telefon raqami</label>
+                        <input id="sPhone" placeholder="998901112233">
+                    </div>
+                    <div class="field">
+                        <label>Proba tanlang</label>
+                        <select id="sProba" onchange="onProbaOrGramChange()">
+                            <option value="585" selected>585 Proba</option>
+                            <option value="375">375 Proba</option>
+                            <option value="750">750 Proba</option>
+                            <option value="925">925 Proba</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Og‘irligi (gramm)</label>
+                        <input id="sGram" type="number" step="0.01" placeholder="5.0" oninput="onProbaOrGramChange()">
+                    </div>
+                    <div class="field">
+                        <label>Baza summa (avto)</label>
+                        <input id="sBaseTotal" type="number" readonly>
+                    </div>
+                    <div class="field">
+                        <label>Sotilgan summa (so‘m)</label>
+                        <input id="sSoldAmount" type="number" placeholder="Sotilgan summani kiriting" oninput="recalculateSaleStats()">
+                    </div>
+                    <div class="field">
+                        <label>Sotilgan sana</label>
+                        <input id="sDate" type="date">
+                    </div>
+                </div>
+
+                <div class="calc-summary">
+                    <div>Sotilgan summa: <strong id="calcSoldSum">0 so‘m</strong></div>
+                    <div>Sof foyda: <strong id="calcProfitSum" style="color: #34d399;">0 so‘m</strong></div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <button id="saleSaveBtn" class="btn btn-gold" onclick="saveSale()">Sotuvni saqlash</button>
+                    <button id="saleCancelBtn" class="btn btn-logout hidden" onclick="cancelEditSale()">Bekor qilish</button>
+                </div>
+                <div id="saleMsg" class="msg"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 14px;">Sotilgan tovarlar ro‘yxati</h3>
+                <div id="salesTableWrap" class="table-wrap">Yuklanmoqda...</div>
+            </div>
+        </div>
+
+        <!-- DEBTORS PAGE -->
+        <div id="debtorsPage" class="hidden">
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-label">Umumiy qarzdorlar soni</div>
+                    <div id="debtorTotalCount" class="stat-value">0 nafar</div>
+                    <div id="debtorTotalRecords" class="stat-sub">0 ta faol qarz yozuvi</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Umumiy qarz miqdori</div>
+                    <div id="debtorTotalAmount" class="stat-value" style="color: var(--gold-bright);">0 so‘m</div>
+                    <div id="debtorTotalSub" class="stat-sub">Barcha faol qarzlar yig‘indisi</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 16px;">Yangi qarzdor qo‘shish</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Qarzdor F.I.Sh</label>
+                        <input id="dName" placeholder="Vali Aliyev">
+                    </div>
+                    <div class="field">
+                        <label>Telefon raqami</label>
+                        <input id="dPhone" placeholder="998909998877">
+                    </div>
+                    <div class="field">
+                        <label>Qarz summasi (so‘m)</label>
+                        <input id="dAmount" type="number" placeholder="1500000">
+                    </div>
+                    <div class="field">
+                        <label>Izoh</label>
+                        <input id="dNote" placeholder="Uzuk uchun nasiya">
+                    </div>
+                    <div class="field">
+                        <label>Sana</label>
+                        <input id="dDate" type="date">
+                    </div>
+                </div>
+                <div style="margin-top: 18px;">
+                    <button class="btn btn-primary" onclick="createDebtor()">Qarzdorni saqlash</button>
+                </div>
+                <div id="debtorMsg" class="msg"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Qarzdorlar ro‘yxati</h3>
+                        <p class="card-sub">Ism yoki telefon raqam bo‘yicha qidiring</p>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <input
+                                id="debtorSearchPhone"
+                                type="text"
+                                placeholder="Telefon raqam yoki ism..."
+                                oninput="loadDebtors()"
+                                style="width: 230px;"
+                        >
+                        <button type="button" class="btn btn-logout" onclick="clearDebtorSearch()">Tozalash</button>
+                    </div>
+                </div>
+                <div id="debtorsTableWrap" class="table-wrap">Yuklanmoqda...</div>
+            </div>
+        </div>
+
+        <!-- USERS PAGE (faqat admin) -->
+        <div id="usersPage" class="hidden">
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 6px;">Yangi foydalanuvchi (do‘kon) ochish</h3>
+                <p class="card-sub" style="margin-bottom: 16px;">Har bir foydalanuvchi faqat o‘zi kiritgan sotuv va qarzdorlarni ko‘radi.</p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>F.I.Sh</label>
+                        <input id="uName" placeholder="Ali Valiyev" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Telefon raqami (login)</label>
+                        <input id="uPhone" placeholder="998901112233" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Parol (kamida 6 ta belgi)</label>
+                        <input id="uPassword" type="password" placeholder="Parol" autocomplete="new-password">
+                    </div>
+                    <div class="field">
+                        <label>Obuna muddati (kun)</label>
+                        <input id="uDays" type="number" min="0" value="30" placeholder="30">
+                    </div>
+                </div>
+                <p class="card-sub" style="margin: 10px 0 0 0;">0 yoki bo‘sh qoldirsangiz, akkaunt faol bo‘lmagan holda ochiladi — to‘lov qilganda muddat qo‘shasiz.</p>
+                <div style="margin-top: 18px;">
+                    <button class="btn btn-primary" onclick="createUser()">Foydalanuvchini yaratish</button>
+                </div>
+                <div id="userMsg" class="msg"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 14px;">Foydalanuvchilar ro‘yxati</h3>
+                <div id="usersTableWrap" class="table-wrap">Yuklanmoqda...</div>
+            </div>
+        </div>
+
+        <!-- REPORTS PAGE -->
+        <div id="reportsPage" class="hidden">
+            <div class="card">
+                <div class="card-header" style="margin-bottom: 0;">
+                    <div>
+                        <h3 class="card-title">Oylik sotuvlar, undirilgan qarzlar va foyda hisoboti</h3>
+                        <p class="card-sub">Oy tanlang — shu oyda sotilgan tovarlar, undirilgan qarzlar va foyda chiqadi</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <select id="rMonth" onchange="loadReports()" style="width: 155px;">
+                            <option value="1">Yanvar</option>
+                            <option value="2">Fevral</option>
+                            <option value="3">Mart</option>
+                            <option value="4">Aprel</option>
+                            <option value="5">May</option>
+                            <option value="6">Iyun</option>
+                            <option value="7">Iyul</option>
+                            <option value="8">Avgust</option>
+                            <option value="9">Sentabr</option>
+                            <option value="10">Oktabr</option>
+                            <option value="11">Noyabr</option>
+                            <option value="12">Dekabr</option>
+                        </select>
+                        <input id="rYear" type="number" value="2026" onchange="loadReports()" style="width: 105px;">
+                        <button class="btn btn-gold" onclick="loadReports()">Ko‘rish</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Sotilgan tovarlar</div>
+                    <div id="repMonthCount" class="stat-value">0 ta</div>
+                    <div id="repMonthLabel" class="stat-sub">—</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-label">Undirilgan qarzlar</div>
+                    <div id="repMonthDebtCollected" class="stat-value" style="color: var(--gold-bright);">0 so‘m</div>
+                    <div id="repMonthDebtCount" class="stat-sub">Shu oy kassaga tushgan qarz</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Kassaga jami tushum</div>
+                    <div id="repMonthCashIn" class="stat-value" style="color: #34d399;">0 so‘m</div>
+                    <div class="stat-sub">Sotuv tushumi + undirilgan qarz</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Tanlangan oy foydasi</div>
+                    <div id="repMonthProfit" class="stat-value" style="color: #34d399;">0 so‘m</div>
+                    <div id="repMonthTurnover" class="stat-sub">Aylanma: 0 so‘m</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 14px;">Shu oyda undirilgan qarzlar ro‘yxati</h3>
+                <div id="reportDebtPaymentsWrap" class="table-wrap">Yuklanmoqda...</div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom: 14px;">Sotilgan tovarlar ro‘yxati</h3>
+                <div id="reportsWrap" class="table-wrap">Yuklanmoqda...</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SAYT DIZAYNIGA MOS OGOHLANTIRISH / TASDIQLASH MODALI -->
+<div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal confirm-modal">
+        <div class="confirm-head">
+            <div id="confirmIcon" class="confirm-icon">!</div>
+            <div>
+                <h3 id="confirmTitle" class="card-title">Diqqat</h3>
+                <p id="confirmSub" class="card-sub">Amalni tasdiqlang</p>
+            </div>
+        </div>
+        <div id="confirmMessage" class="confirm-body"></div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button id="confirmCancelBtn" class="btn btn-logout" onclick="resolveConfirm(false)">Bekor qilish</button>
+            <button id="confirmOkBtn" class="btn btn-gold" onclick="resolveConfirm(true)">Tasdiqlash</button>
+        </div>
+    </div>
+</div>
+
+<!-- QARZGA TO'LOV KIRITISH MODALI -->
+<div id="paymentModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <h3 class="card-title" style="margin-bottom: 6px;">Qarzga to‘lov kiritish</h3>
+        <p id="payDebtorTitle" style="margin: 0 0 16px 0; font-size: 13px; color: var(--muted);"></p>
+        <input type="hidden" id="payDebtorId">
+        <input type="hidden" id="payRemainingMax">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label style="margin: 0;">To‘lov summasi (so‘m)</label>
+                    <button type="button" class="btn btn-success" style="padding: 4px 10px; font-size: 12px;" onclick="payFullAmount()">Hammasini to‘lash</button>
+                </div>
+                <input id="payAmount" type="number" placeholder="500000">
+            </div>
+            <div class="field">
+                <label>Izoh</label>
+                <input id="payNote" placeholder="Naqd to‘lov">
+            </div>
+            <div class="field">
+                <label>To‘lov sanasi</label>
+                <input id="payDate" type="date">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px;">
+                <button class="btn btn-logout" onclick="closePayModal()">Bekor qilish</button>
+                <button class="btn btn-primary" onclick="submitPayment()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAROLNI O'ZGARTIRISH MODALI -->
+<div id="pwModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <h3 class="card-title" style="margin-bottom: 16px;">Parolni o‘zgartirish</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field">
+                <label>Eski parol</label>
+                <input id="oldPw" type="password" autocomplete="current-password">
+            </div>
+            <div class="field">
+                <label>Yangi parol (kamida 6 ta belgi)</label>
+                <input id="newPw" type="password" autocomplete="new-password">
+            </div>
+            <div class="field">
+                <label>Yangi parolni takrorlang</label>
+                <input id="newPw2" type="password" autocomplete="new-password">
+            </div>
+            <div id="pwMsg" class="msg" style="margin-top: 0;"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-logout" onclick="closePwModal()">Bekor qilish</button>
+                <button class="btn btn-primary" onclick="changePassword()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OBUNA MUDDATI MODALI (admin) -->
+<div id="termModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <h3 class="card-title" style="margin-bottom: 6px;">Obuna muddati</h3>
+        <p id="termUserTitle" style="margin: 0 0 6px 0; font-size: 13px; color: var(--muted);"></p>
+        <p id="termCurrent" style="margin: 0 0 16px 0; font-size: 14px; font-weight: 700;"></p>
+        <input type="hidden" id="termUserId">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field">
+                <label>Muddat qo‘shish (to‘lov qilganda)</label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-success" onclick="termExtend(30)">+30 kun</button>
+                    <button type="button" class="btn btn-success" onclick="termExtend(90)">+90 kun</button>
+                    <button type="button" class="btn btn-success" onclick="termExtend(180)">+180 kun</button>
+                    <button type="button" class="btn btn-success" onclick="termExtend(365)">+365 kun</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Yoki kunni o‘zingiz kiriting</label>
+                <div style="display: flex; gap: 8px;">
+                    <input id="termDays" type="number" min="1" placeholder="45">
+                    <button type="button" class="btn btn-primary" onclick="termExtendCustom()">Qo‘shish</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Yoki tugash sanasini aniq belgilang</label>
+                <div style="display: flex; gap: 8px;">
+                    <input id="termDate" type="date">
+                    <button type="button" class="btn btn-primary" onclick="termSetDate()">Belgilash</button>
+                </div>
+            </div>
+            <div id="termMsg" class="msg" style="margin-top: 0;"></div>
+            <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-logout" onclick="closeTermModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = '';
+    const TEXNOSMART_GOLD_URL = 'https://texnosmart.uz/oltin';
+    const MONTHS_UZ = [
+        '', 'Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun',
+        'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'
+    ];
+
+    let probaPrices = {
+        375: 620000,
+        585: 965000,
+        750: 1240000,
+        925: 1530000,
+        lom: 580000
+    };
+
+    let confirmResolver = null;
+
+    function openConfirmModal({ title = 'Diqqat', sub = 'Amalni tasdiqlang', message = '', okText = 'Tasdiqlash', danger = false }) {
+        return new Promise(resolve => {
+            confirmResolver = resolve;
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmSub').textContent = sub;
+            document.getElementById('confirmMessage').textContent = message;
+
+            const icon = document.getElementById('confirmIcon');
+            icon.textContent = danger ? '!' : '⚠';
+            icon.classList.toggle('danger', !!danger);
+
+            const okBtn = document.getElementById('confirmOkBtn');
+            okBtn.textContent = okText;
+            okBtn.className = danger ? 'btn btn-danger' : 'btn btn-gold';
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+        });
+    }
+
+    function resolveConfirm(result) {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (confirmResolver) {
+            const fn = confirmResolver;
+            confirmResolver = null;
+            fn(result);
+        }
+    }
+
+    async function showNotice(title, message, danger = true) {
+        document.getElementById('confirmCancelBtn').classList.add('hidden');
+        await openConfirmModal({ title, sub: 'Xabar', message, okText: 'Tushunarli', danger });
+        document.getElementById('confirmCancelBtn').classList.remove('hidden');
+    }
+
+    document.getElementById('sDate').valueAsDate = new Date();
+    document.getElementById('dDate').valueAsDate = new Date();
+    document.getElementById('payDate').valueAsDate = new Date();
+
+    (function setDefaultReportPeriod() {
+        const now = new Date();
+        const monthSelect = document.getElementById('rMonth');
+        const yearInput = document.getElementById('rYear');
+        if (monthSelect) monthSelect.value = String(now.getMonth() + 1);
+        if (yearInput) yearInput.value = String(now.getFullYear());
+    })();
+
+    function fmtMoney(val) {
+        return Math.round(Number(val || 0)).toLocaleString('uz-UZ') + ' so‘m';
+    }
+
+    function fmtSignedMoney(val) {
+        const num = Math.round(Number(val || 0));
+        const sign = num > 0 ? '+' : '';
+        return sign + num.toLocaleString('uz-UZ') + ' so‘m';
+    }
+
+    function getToken() {
+        return localStorage.getItem('token');
+    }
+
+    function isAdmin() {
+        return localStorage.getItem('role') === 'ROLE_ADMIN';
+    }
+
+    async function apiFetch(url, options) {
+        const res = await fetch(url, options);
+        if (res.status === 401) {
+            let msg = 'Sessiya tugagan, qayta kiring';
+            try {
+                const d = await res.clone().json();
+                if (d && d.message) msg = d.message;
+            } catch (_) {}
+            logout(msg);
+            throw new Error(msg);
+        }
+        return res;
+    }
+
+    function authHeaders() {
+        return {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getToken()
+        };
+    }
+
+    function errMsg(data, fallback) {
+        if (!data || typeof data !== 'object') return fallback;
+        if (data.message) return data.message;
+        const vals = Object.values(data).filter(v => typeof v === 'string');
+        return vals.length ? vals.join(', ') : fallback;
+    }
+
+    async function readJson(res) {
+        try { return await res.json(); } catch (_) { return null; }
+    }
+
+    function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function extractList(data, keys) {
+        if (Array.isArray(data)) return data;
+        for (const k of keys) {
+            if (Array.isArray(data?.[k])) return data[k];
+        }
+        return [];
+    }
+
+    function parseNumberFromText(text) {
+        if (!text) return null;
+        const cleaned = String(text).replace(/\s+/g, '').replace(/,/g, '.');
+        const match = cleaned.match(/(\d+(?:\.\d+)?)/);
+        if (!match) return null;
+        const num = Number(match[1]);
+        return Number.isFinite(num) && num > 10000 ? num : null;
+    }
+
+    async function fetchTexnosmartGoldPrices() {
+        const res = await fetch(TEXNOSMART_GOLD_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Texnosmart HTTP ' + res.status);
+        const htmlText = await res.text();
+        const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+
+        const found = {};
+        const elements = Array.from(doc.querySelectorAll('tr, .card, .item, .price-item, div, li'));
+
+        for (const el of elements) {
+            const raw = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (raw.length > 350) continue;
+
+            const matches = Array.from(raw.matchAll(/(\d[\d\s]{4,12})(?:\s*(?:so‘m|so'm|сум|uzs))/gi));
+            if (!matches.length) continue;
+
+            const num = parseNumberFromText(matches[0][1]);
+            if (!num) continue;
+
+            if (!found[375] && /\b375\b/.test(raw)) found[375] = num;
+            if (!found[585] && /\b585\b/.test(raw)) found[585] = num;
+            if (!found[750] && /\b750\b/.test(raw)) found[750] = num;
+            if (!found[925] && /\b925\b/.test(raw)) found[925] = num;
+            if (!found.lom && /\b(lom|лом)\b/i.test(raw)) found.lom = num;
+            if (!found.pure999 && /\b(999|sof\s*oltin|1\s*gr)/i.test(raw)) found.pure999 = num;
+        }
+
+        const hasAny = found[375] || found[585] || found[750] || found[925] || found.lom || found.pure999;
+        if (!hasAny) throw new Error('Texnosmart sahifasidan narx topilmadi');
+
+        const base999 = found.pure999
+            ? found.pure999
+            : (found[585] ? Math.round(found[585] / 0.585) : null);
+
+        return { found, base999 };
+    }
+
+    async function loadGoldRates() {
+        try {
+            const { found, base999 } = await fetchTexnosmartGoldPrices();
+            const ref999 = base999 || Math.round(probaPrices[585] / 0.585);
+
+            probaPrices = {
+                375: found[375] || Math.round(ref999 * 0.375),
+                585: found[585] || Math.round(ref999 * 0.585),
+                750: found[750] || Math.round(ref999 * 0.750),
+                925: found[925] || Math.round(ref999 * 0.925),
+                lom: found.lom || Math.round(ref999 * 0.54)
+            };
+
+            document.getElementById('spotGoldGramUzs').textContent = fmtMoney(ref999);
+            document.getElementById('spotGoldMeta').textContent = 'Yangilangan: ' + new Date().toLocaleTimeString('uz-UZ');
+            document.getElementById('rateStatusText').textContent = 'texnosmart.uz/oltin narxlari yangilandi';
+        } catch (e) {
+            const fallback999 = Math.round(probaPrices[585] / 0.585);
+            document.getElementById('spotGoldGramUzs').textContent = fmtMoney(fallback999);
+            document.getElementById('spotGoldMeta').textContent = 'Standart kurs ishlatilmoqda';
+            document.getElementById('rateStatusText').textContent = 'Tashqi manbadan olib bo‘lmadi, ichki kurs faol';
+        }
+
+        document.getElementById('price375').textContent = fmtMoney(probaPrices[375]);
+        document.getElementById('price585').textContent = fmtMoney(probaPrices[585]);
+        document.getElementById('price750').textContent = fmtMoney(probaPrices[750]);
+        document.getElementById('price925').textContent = fmtMoney(probaPrices[925]);
+        document.getElementById('priceLom').textContent = fmtMoney(probaPrices.lom);
+        onProbaOrGramChange();
+    }
+
+    function onProbaOrGramChange() {
+        const proba = document.getElementById('sProba').value;
+        const gram = parseFloat(document.getElementById('sGram').value || 0);
+        const unitPrice = probaPrices[proba] || 0;
+        const baseTotal = gram > 0 ? Math.round(gram * unitPrice) : 0;
+        document.getElementById('sBaseTotal').value = baseTotal || '';
+        recalculateSaleStats();
+    }
+
+    function recalculateSaleStats() {
+        const baseTotal = parseFloat(document.getElementById('sBaseTotal').value || 0);
+        const soldAmount = parseFloat(document.getElementById('sSoldAmount').value || 0);
+        const profit = soldAmount - baseTotal;
+
+        document.getElementById('calcSoldSum').textContent = fmtMoney(soldAmount);
+        const profitEl = document.getElementById('calcProfitSum');
+        profitEl.textContent = fmtSignedMoney(profit);
+        profitEl.style.color = profit >= 0 ? '#34d399' : '#fb7185';
+    }
+
+    function openMenu(menu) {
+        if (menu === 'users' && !isAdmin()) menu = 'home';
+        ['home', 'sales', 'debtors', 'reports', 'users'].forEach(m => {
+            document.getElementById(m + 'Page').classList.toggle('hidden', m !== menu);
+            document.getElementById('nav-' + m).classList.toggle('active', m === menu);
+        });
+
+        if (menu === 'home') loadHomeStats();
+        if (menu === 'sales') loadSales();
+        if (menu === 'debtors') loadDebtors();
+        if (menu === 'reports') loadReports();
+        if (menu === 'users') loadUsers();
+    }
+
+    async function login() {
+        const phone = document.getElementById('loginPhone').value.trim();
+        const password = document.getElementById('loginPass').value;
+        const msgEl = document.getElementById('loginMsg');
+        msgEl.textContent = '';
+
+        try {
+            const res = await fetch(API + '/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone, password })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Login xato');
+
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('fullName', data.fullname || data.fullName || phone);
+            localStorage.setItem('role', data.role || '');
+            showApp();
+        } catch (e) {
+            msgEl.textContent = e.message;
+        }
+    }
+
+    function logout(message) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('fullName');
+        localStorage.removeItem('role');
+
+        cancelEditSale();
+        salesCache = {};
+        ['salesTableWrap', 'debtorsTableWrap', 'reportsWrap', 'reportDebtPaymentsWrap', 'usersTableWrap'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = 'Yuklanmoqda...';
+        });
+        document.getElementById('statSalesSum').textContent = '0 so‘m';
+        document.getElementById('statSalesCount').textContent = '0 ta sotilgan tovar';
+        document.getElementById('statDebtorsCount').textContent = '0 nafar';
+        document.getElementById('statDebtorsSum').textContent = 'Jami qarz: 0 so‘m';
+        document.getElementById('debtorTotalCount').textContent = '0 nafar';
+        document.getElementById('debtorTotalRecords').textContent = '0 ta faol qarz yozuvi';
+        document.getElementById('debtorTotalAmount').textContent = '0 so‘m';
+        ['sCustomer', 'sPhone', 'sGram', 'sBaseTotal', 'sSoldAmount',
+            'dName', 'dPhone', 'dAmount', 'dNote', 'debtorSearchPhone',
+            'uName', 'uPhone', 'uPassword', 'loginPass', 'oldPw', 'newPw', 'newPw2'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        ['saleMsg', 'debtorMsg', 'userMsg'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '';
+        });
+        document.getElementById('loginMsg').textContent = typeof message === 'string' ? message : '';
+
+        closePwModal();
+        closeTermModal();
+        document.getElementById('appBox').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        document.getElementById('userInfo').classList.add('hidden');
+        document.getElementById('loginBox').classList.remove('hidden');
+    }
+
+    function showApp() {
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('appBox').classList.remove('hidden');
+        document.getElementById('navBar').classList.remove('hidden');
+        document.getElementById('userInfo').classList.remove('hidden');
+        document.getElementById('userName').textContent = localStorage.getItem('fullName') || '';
+        document.getElementById('nav-users').classList.toggle('hidden', !isAdmin());
+        loadGoldRates();
+        openMenu('home');
+    }
+
+    function countUniqueActiveDebtors(list) {
+        const active = list.filter(d => Number(d.debtAmount ?? d.remainingAmount ?? d.amount ?? 0) > 0);
+        const uniqueKeys = new Set(
+            active.map(d => (d.phone || d.fullName || String(d.id)).trim().toLowerCase())
+        );
+        const totalDebt = active.reduce((acc, d) => acc + Number(d.debtAmount ?? d.remainingAmount ?? d.amount ?? 0), 0);
+        return {
+            uniquePeople: uniqueKeys.size,
+            recordsCount: active.length,
+            totalDebt
+        };
+    }
+
+    async function loadHomeStats() {
+        try {
+            const [salesRes, debtorsRes] = await Promise.all([
+                apiFetch(API + '/api/sales', { headers: authHeaders() }),
+                apiFetch(API + '/api/debtors', { headers: authHeaders() })
+            ]);
+            const salesData = await salesRes.json();
+            const debtorsData = await debtorsRes.json();
+
+            const sales = extractList(salesData, ['sales', 'items', 'content']);
+            const debtors = extractList(debtorsData, ['debtors', 'items', 'content']);
+
+            const totalTurnover = sales.reduce((acc, s) => acc + Number(s.soldAmount ?? s.totalPrice ?? 0), 0);
+            const summary = countUniqueActiveDebtors(debtors);
+
+            document.getElementById('statSalesSum').textContent = fmtMoney(totalTurnover);
+            document.getElementById('statSalesCount').textContent = sales.length + ' ta sotilgan tovar';
+            document.getElementById('statDebtorsCount').textContent = summary.uniquePeople + ' nafar';
+            document.getElementById('statDebtorsSum').textContent = 'Jami qarz: ' + fmtMoney(summary.totalDebt);
+        } catch (_) {}
+    }
+
+    let editingSaleId = null;
+    let salesCache = {};
+
+    async function saveSale() {
+        const msgEl = document.getElementById('saleMsg');
+        const gram = Number(document.getElementById('sGram').value);
+        const baseTotal = Number(document.getElementById('sBaseTotal').value || 0);
+        const soldAmount = Number(document.getElementById('sSoldAmount').value);
+
+        if (!(gram > 0) || !(soldAmount > 0)) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Gramm va sotilgan summani kiriting';
+            return;
+        }
+
+        const payload = {
+            customerName: document.getElementById('sCustomer').value.trim(),
+            customerPhone: document.getElementById('sPhone').value.trim(),
+            proba: Number(document.getElementById('sProba').value),
+            gram: gram,
+            pricePerGram: Number((soldAmount / gram).toFixed(6)),
+            costPerGram: Number((baseTotal / gram).toFixed(6)),
+            saleDate: document.getElementById('sDate').value || null
+        };
+
+        const isEdit = editingSaleId !== null;
+        if (isEdit) {
+            const old = salesCache[editingSaleId];
+            if (old && Number(old.paidAmount) < Number(old.totalPrice)) {
+                payload.paidAmount = Number(old.paidAmount);
+            }
+        }
+
+        try {
+            const res = await apiFetch(API + '/api/sales' + (isEdit ? '/' + editingSaleId : ''), {
+                method: isEdit ? 'PUT' : 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify(payload)
+            });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Saqlashda xatolik'));
+
+            resetSaleForm();
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = isEdit ? 'Sotuv yangilandi' : 'Sotuv saqlandi';
+            loadSales();
+            loadHomeStats();
+        } catch (e) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = e.message;
+        }
+    }
+
+    function startEditSale(id) {
+        const sale = salesCache[id];
+        if (!sale) return;
+        editingSaleId = id;
+
+        document.getElementById('sCustomer').value = sale.customerName || '';
+        document.getElementById('sPhone').value = sale.customerPhone || '';
+
+        const probaSelect = document.getElementById('sProba');
+        if (!Array.from(probaSelect.options).some(o => o.value === String(sale.proba))) {
+            probaSelect.add(new Option(sale.proba + ' Proba', String(sale.proba)));
+        }
+        probaSelect.value = String(sale.proba);
+
+        const total = Number(sale.totalPrice || 0);
+        document.getElementById('sGram').value = sale.gram;
+        document.getElementById('sSoldAmount').value = total;
+        document.getElementById('sBaseTotal').value = Math.round(total - Number(sale.profit || 0));
+        document.getElementById('sDate').value = sale.saleDate || '';
+
+        document.getElementById('saleFormTitle').textContent = 'Sotuvni tahrirlash';
+        document.getElementById('saleSaveBtn').textContent = 'O‘zgarishni saqlash';
+        document.getElementById('saleCancelBtn').classList.remove('hidden');
+        document.getElementById('saleMsg').textContent = '';
+
+        recalculateSaleStats();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetSaleForm() {
+        editingSaleId = null;
+        ['sCustomer', 'sPhone', 'sGram', 'sBaseTotal', 'sSoldAmount'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('sDate').valueAsDate = new Date();
+        document.getElementById('saleFormTitle').textContent = 'Yangi sotilgan tovarni kiritish';
+        document.getElementById('saleSaveBtn').textContent = 'Sotuvni saqlash';
+        document.getElementById('saleCancelBtn').classList.add('hidden');
+        recalculateSaleStats();
+    }
+
+    function cancelEditSale() {
+        resetSaleForm();
+        document.getElementById('saleMsg').textContent = '';
+    }
+
+    async function loadSales() {
+        const wrap = document.getElementById('salesTableWrap');
+        try {
+            const res = await apiFetch(API + '/api/sales', { headers: authHeaders() });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Sotuvlarni yuklab bo‘lmadi'));
+            const list = extractList(data, ['sales', 'items', 'content']);
+            salesCache = {};
+            list.forEach(x => { salesCache[x.id] = x; });
+
+            if (!list.length) {
+                wrap.innerHTML = '<p class="card-sub">Hozircha sotuvlar yo‘q.</p>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mijoz</th>
+                            <th>Telefon</th>
+                            <th>Proba</th>
+                            <th>Gramm</th>
+                            <th>Sotilgan summa</th>
+                            <th>Foyda</th>
+                            <th>Sana</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(s => {
+                const sold = Number(s.soldAmount ?? s.totalPrice ?? 0);
+                const base = Number(s.baseTotal ?? 0);
+                const profit = Number(s.profit ?? (sold - base));
+                return `
+                                <tr>
+                                    <td>${esc(s.customerName) || '—'}</td>
+                                    <td>${esc(s.customerPhone ?? s.phone) || '—'}</td>
+                                    <td><span class="badge badge-gold">${s.proba}</span></td>
+                                    <td>${s.gram} gr</td>
+                                    <td><strong>${fmtMoney(sold)}</strong></td>
+                                    <td style="color: ${profit >= 0 ? '#34d399' : '#fb7185'}; font-weight: 700;">${fmtSignedMoney(profit)}</td>
+                                    <td>${s.saleDate || '—'}</td>
+                                    <td>
+                                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                            <button class="btn btn-primary" onclick="startEditSale(${s.id})">Tahrirlash</button>
+                                            <button class="btn btn-danger" onclick="deleteSale(${s.id})">O‘chirish</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+            }).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch (e) {
+            wrap.innerHTML = `<p style="color:#fb7185;">${e.message}</p>`;
+        }
+    }
+
+    async function deleteSale(id) {
+        const ok = await openConfirmModal({
+            title: 'Sotuvni o‘chirish',
+            sub: 'Tasdiqlash talab etiladi',
+            message: 'Ushbu sotuv yozuvini ro‘yxatdan o‘chirishni tasdiqlaysizmi?',
+            okText: 'Ha, o‘chirish',
+            danger: true
+        });
+        if (!ok) return;
+
+        try {
+            const res = await apiFetch(API + '/api/sales/' + id, { method: 'DELETE', headers: authHeaders() });
+            if (!res.ok) {
+                await showNotice('Xatolik', errMsg(await readJson(res), 'O‘chirishda xatolik'), true);
+                return;
+            }
+            if (editingSaleId === id) cancelEditSale();
+            loadSales();
+            loadHomeStats();
+        } catch (e) {
+            await showNotice('Xatolik', e.message, true);
+        }
+    }
+
+    async function createDebtor() {
+        const msgEl = document.getElementById('debtorMsg');
+        const payload = {
+            fullName: document.getElementById('dName').value.trim(),
+            phone: document.getElementById('dPhone').value.trim(),
+            debtAmount: Number(document.getElementById('dAmount').value),
+            note: document.getElementById('dNote').value.trim(),
+            createdDate: document.getElementById('dDate').value || null
+        };
+
+        try {
+            if (payload.phone) {
+                const chk = await apiFetch(API + '/api/debtors/by-phone?phone=' + encodeURIComponent(payload.phone), {
+                    headers: authHeaders()
+                });
+                const prev = chk.status === 200 ? await readJson(chk) : null;
+                if (prev && Number(prev.debtAmount) > 0) {
+                    const ok = await openConfirmModal({
+                        title: 'Oldingi qarz mavjud',
+                        sub: 'Bu telefon raqamda faol qarz topildi',
+                        message:
+                            `Mijoz: ${prev.fullName || '—'}\n` +
+                            `Oldingi qoldiq qarz: ${fmtMoney(prev.debtAmount)}\n` +
+                            `Sana: ${prev.createdDate || '—'}\n` +
+                            `Izoh: ${prev.note || '—'}\n\n` +
+                            `Yangi qarz (alohida yozuv): ${fmtMoney(payload.debtAmount || 0)}\n\n` +
+                            `Yangi qarzni alohida yozuv sifatida qo‘shishni tasdiqlaysizmi?`,
+                        okText: 'Alohida qo‘shish',
+                        danger: false
+                    });
+                    if (!ok) {
+                        msgEl.style.color = '#fbbf24';
+                        msgEl.textContent = 'Bekor qilindi';
+                        return;
+                    }
+                }
+            }
+
+            const res = await apiFetch(API + '/api/debtors', {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify(payload)
+            });
+            const data = await readJson(res);
+            if (res.status === 401 || res.status === 403) throw new Error('Sessiya tugagan, qayta kiring');
+            if (!res.ok) throw new Error(errMsg(data, 'Xatolik'));
+
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = 'Yangi qarz alohida saqlandi: ' + fmtMoney(data.debtAmount);
+            document.getElementById('dName').value = '';
+            document.getElementById('dPhone').value = '';
+            document.getElementById('dAmount').value = '';
+            document.getElementById('dNote').value = '';
+            loadDebtors();
+            loadHomeStats();
+        } catch (e) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = e.message;
+        }
+    }
+
+    function clearDebtorSearch() {
+        document.getElementById('debtorSearchPhone').value = '';
+        loadDebtors();
+    }
+
+    async function loadDebtors() {
+        const wrap = document.getElementById('debtorsTableWrap');
+        const q = (document.getElementById('debtorSearchPhone')?.value || '').trim().toLowerCase();
+
+        try {
+            const res = await apiFetch(API + '/api/debtors?includePaid=true', { headers: authHeaders() });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Qarzdorlarni yuklab bo‘lmadi'));
+            let list = extractList(data, ['debtors', 'items', 'content']);
+
+            if (q) {
+                list = list.filter(d =>
+                    String(d.fullName || '').toLowerCase().includes(q) ||
+                    String(d.phone || '').toLowerCase().includes(q)
+                );
+            }
+
+            const summary = countUniqueActiveDebtors(list);
+            document.getElementById('debtorTotalCount').textContent = summary.uniquePeople + ' nafar';
+            document.getElementById('debtorTotalRecords').textContent = summary.recordsCount + ' ta faol qarz yozuvi';
+            document.getElementById('debtorTotalAmount').textContent = fmtMoney(summary.totalDebt);
+            document.getElementById('debtorTotalSub').textContent = q
+                ? 'Qidiruv bo‘yicha qarzlar yig‘indisi'
+                : 'Barcha faol qarzlar yig‘indisi';
+
+            if (!list.length) {
+                wrap.innerHTML = '<p class="card-sub">Qarzdorlar topilmadi.</p>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>F.I.Sh</th>
+                            <th>Telefon</th>
+                            <th>Izoh</th>
+                            <th>Qoldiq</th>
+                            <th>Holat</th>
+                            <th>Sana</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(d => {
+                const rem = Number(d.debtAmount ?? d.remainingAmount ?? d.amount ?? 0);
+                const closed = rem <= 0;
+                return `
+                                <tr>
+                                    <td>${esc(d.fullName) || '—'}</td>
+                                    <td>${esc(d.phone) || '—'}</td>
+                                    <td>${esc(d.note) || '—'}</td>
+                                    <td><strong>${fmtMoney(rem)}</strong></td>
+                                    <td><span class="badge ${closed ? 'badge-green' : 'badge-red'}">${closed ? 'Yopilgan' : 'Faol'}</span></td>
+                                    <td>${d.createdDate || '—'}</td>
+                                    <td>
+                                        ${!closed ? `<button class="btn btn-success" onclick="openPayModal(${d.id}, '${(d.fullName || '').replace(/['"\\<>&]/g, '')}', ${rem})">To‘lov</button>` : '—'}
+                                    </td>
+                                </tr>
+                            `;
+            }).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch (e) {
+            wrap.innerHTML = `<p style="color:#fb7185;">${e.message}</p>`;
+        }
+    }
+
+    function openPayModal(id, name, remaining) {
+        document.getElementById('payDebtorId').value = id;
+        document.getElementById('payRemainingMax').value = remaining;
+        document.getElementById('payDebtorTitle').textContent = `${name} — Qoldiq: ${fmtMoney(remaining)}`;
+        document.getElementById('payAmount').value = '';
+        document.getElementById('payNote').value = '';
+        document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function closePayModal() {
+        document.getElementById('paymentModal').classList.add('hidden');
+    }
+
+    function payFullAmount() {
+        document.getElementById('payAmount').value = document.getElementById('payRemainingMax').value;
+    }
+
+    async function submitPayment() {
+        const id = document.getElementById('payDebtorId').value;
+        const payload = {
+            amount: Number(document.getElementById('payAmount').value),
+            note: document.getElementById('payNote').value.trim(),
+            paymentDate: document.getElementById('payDate').value
+        };
+
+        const res = await apiFetch(`${API}/api/debtors/${id}/payments`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+            closePayModal();
+            loadDebtors();
+            loadHomeStats();
+        } else {
+            await showNotice('To‘lov xatoligi', errMsg(await readJson(res), 'To‘lovni saqlashda xatolik'), true);
+        }
+    }
+
+    let usersCache = {};
+
+    function fmtDateUz(iso) {
+        if (!iso) return '—';
+        const [y, m, d] = String(iso).split('-');
+        return `${d}.${m}.${y}`;
+    }
+
+    function userStatusBadge(u) {
+        switch (u.status) {
+            case 'ADMIN': return '<span class="badge badge-gold">Admin</span>';
+            case 'BLOCKED': return '<span class="badge badge-red">Bloklangan</span>';
+            case 'INACTIVE': return '<span class="badge badge-red">Faol emas</span>';
+            case 'EXPIRED': return '<span class="badge badge-red">Muddati tugagan</span>';
+            default: return '<span class="badge badge-green">Faol</span>';
+        }
+    }
+
+    function userTimeLeft(u) {
+        if (u.role === 'ROLE_ADMIN') return 'Cheklanmagan';
+        if (!u.activeUntil || u.daysLeft === null || u.daysLeft === undefined) return '—';
+        const d = Number(u.daysLeft);
+        if (d > 5) return `${d} kun`;
+        if (d > 0) return `<span style="color: var(--gold-bright); font-weight: 700;">${d} kun</span>`;
+        if (d === 0) return '<span style="color: var(--gold-bright); font-weight: 700;">Bugun tugaydi</span>';
+        return `<span style="color: var(--danger); font-weight: 700;">${Math.abs(d)} kun oldin tugagan</span>`;
+    }
+
+    function renderTermCurrent(u) {
+        const el = document.getElementById('termCurrent');
+        el.innerHTML = u.activeUntil
+            ? `Tugash sanasi: ${fmtDateUz(u.activeUntil)} · ${userTimeLeft(u)}`
+            : 'Hali faollashtirilmagan';
+    }
+
+    function openTermModal(id) {
+        const u = usersCache[id];
+        if (!u) return;
+        document.getElementById('termUserId').value = id;
+        document.getElementById('termUserTitle').textContent = `${u.fullName || ''} · ${u.phone || ''}`;
+        document.getElementById('termDays').value = '';
+        document.getElementById('termDate').value = u.activeUntil || '';
+        document.getElementById('termMsg').textContent = '';
+        renderTermCurrent(u);
+        document.getElementById('termModal').classList.remove('hidden');
+    }
+
+    function closeTermModal() {
+        document.getElementById('termModal').classList.add('hidden');
+    }
+
+    async function termRequest(path, method, body, okText) {
+        const id = document.getElementById('termUserId').value;
+        const msgEl = document.getElementById('termMsg');
+        try {
+            const res = await apiFetch(API + '/api/admin/users/' + id + path, {
+                method,
+                headers: authHeaders(),
+                body: body ? JSON.stringify(body) : undefined
+            });
+            const data = await readJson(res);
+            if (res.status === 403) throw new Error('Bu amal faqat admin uchun');
+            if (!res.ok) throw new Error(errMsg(data, 'Amalni bajarib bo‘lmadi'));
+
+            renderTermCurrent(data);
+            document.getElementById('termDate').value = data.activeUntil || '';
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = okText;
+            loadUsers();
+        } catch (e) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = e.message;
+        }
+    }
+
+    function termExtend(days) {
+        return termRequest('/extend', 'POST', { days }, `${days} kun qo‘shildi`);
+    }
+
+    function termExtendCustom() {
+        const days = Number(document.getElementById('termDays').value);
+        if (!Number.isInteger(days) || days < 1) {
+            const msgEl = document.getElementById('termMsg');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Kun sonini to‘g‘ri kiriting (1 dan katta butun son)';
+            return;
+        }
+        document.getElementById('termDays').value = '';
+        return termExtend(days);
+    }
+
+    function termSetDate() {
+        const date = document.getElementById('termDate').value;
+        if (!date) {
+            const msgEl = document.getElementById('termMsg');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Sanani tanlang';
+            return;
+        }
+        return termRequest('/active-until', 'PUT', { date }, 'Tugash sanasi belgilandi');
+    }
+
+    async function setUserBlocked(id, block) {
+        const u = usersCache[id];
+        const name = u ? (u.fullName || u.phone) : 'foydalanuvchi';
+        if (block) {
+            const ok = await openConfirmModal({
+                title: 'Foydalanuvchini bloklash',
+                sub: 'Diqqat! Kirish darhol to‘xtatiladi',
+                message: `${name} bloklansinmi? U darhol tizimdan chiqib ketadi va kira olmaydi.`,
+                okText: 'Bloklash',
+                danger: true
+            });
+            if (!ok) return;
+        }
+        try {
+            const res = await apiFetch(API + '/api/admin/users/' + id + (block ? '/block' : '/unblock'), {
+                method: 'POST',
+                headers: authHeaders()
+            });
+            const data = await readJson(res);
+            if (res.status === 403) throw new Error('Bu amal faqat admin uchun');
+            if (!res.ok) throw new Error(errMsg(data, 'Amalni bajarib bo‘lmadi'));
+            loadUsers();
+        } catch (e) {
+            await showNotice('Xatolik', e.message, true);
+        }
+    }
+
+    async function loadUsers() {
+        const wrap = document.getElementById('usersTableWrap');
+        try {
+            const res = await apiFetch(API + '/api/admin/users', { headers: authHeaders() });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Foydalanuvchilarni yuklab bo‘lmadi'));
+            const list = Array.isArray(data) ? data : [];
+            usersCache = {};
+            list.forEach(u => { usersCache[u.id] = u; });
+
+            if (!list.length) {
+                wrap.innerHTML = '<p class="card-sub">Foydalanuvchilar yo‘q.</p>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>F.I.Sh</th>
+                            <th>Telefon (login)</th>
+                            <th>Holat</th>
+                            <th>Tugash sanasi</th>
+                            <th>Qolgan vaqt</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map((u, i) => `
+                            <tr>
+                                <td>${i + 1}</td>
+                                <td>${esc(u.fullName) || '—'}</td>
+                                <td>${esc(u.phone) || '—'}</td>
+                                <td>${userStatusBadge(u)}</td>
+                                <td>${u.role === 'ROLE_ADMIN' ? '—' : fmtDateUz(u.activeUntil)}</td>
+                                <td>${userTimeLeft(u)}</td>
+                                <td>
+                                    ${u.role === 'ROLE_ADMIN' ? '—' : `
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <button class="btn btn-success" onclick="openTermModal(${u.id})">Muddat</button>
+                                        ${u.blocked
+                ? `<button class="btn btn-primary" onclick="setUserBlocked(${u.id}, false)">Blokdan chiqarish</button>`
+                : `<button class="btn btn-danger" onclick="setUserBlocked(${u.id}, true)">Bloklash</button>`}
+                                    </div>`}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch (e) {
+            wrap.innerHTML = `<p style="color:#fb7185;">${esc(e.message)}</p>`;
+        }
+    }
+
+    async function createUser() {
+        const msgEl = document.getElementById('userMsg');
+        const payload = {
+            fullName: document.getElementById('uName').value.trim(),
+            phone: document.getElementById('uPhone').value.trim(),
+            password: document.getElementById('uPassword').value,
+            days: Number(document.getElementById('uDays').value) || 0
+        };
+
+        try {
+            const res = await apiFetch(API + '/api/admin/users', {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify(payload)
+            });
+            const data = await readJson(res);
+            if (res.status === 403) throw new Error('Bu amal faqat admin uchun');
+            if (!res.ok) throw new Error(errMsg(data, 'Foydalanuvchi yaratib bo‘lmadi'));
+
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = 'Foydalanuvchi yaratildi: ' + payload.phone;
+            document.getElementById('uName').value = '';
+            document.getElementById('uPhone').value = '';
+            document.getElementById('uPassword').value = '';
+            document.getElementById('uDays').value = '30';
+            loadUsers();
+        } catch (e) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = e.message;
+        }
+    }
+
+    async function loadMonthDebtPayments(year, month, expectedTotal) {
+        const wrap = document.getElementById('reportDebtPaymentsWrap');
+        const countSub = document.getElementById('repMonthDebtCount');
+        const pad = n => String(n).padStart(2, '0');
+        const prefix = `${year}-${pad(month)}-`;
+
+        try {
+            const debtorsRes = await apiFetch(API + '/api/debtors?includePaid=true', { headers: authHeaders() });
+            const debtorsData = await readJson(debtorsRes);
+            const debtors = extractList(debtorsData, ['debtors', 'items', 'content']);
+
+            const paymentLists = await Promise.all(
+                debtors.map(async d => {
+                    try {
+                        const r = await apiFetch(`${API}/api/debtors/${d.id}/payments`, { headers: authHeaders() });
+                        if (!r.ok) return [];
+                        const pData = await readJson(r);
+                        const arr = extractList(pData, ['payments', 'items', 'content']);
+                        return arr.map(p => ({
+                            id: p.id,
+                            debtorName: p.debtorName || d.fullName || '—',
+                            debtorPhone: p.debtorPhone || d.phone || '—',
+                            amount: Number(p.amount ?? 0),
+                            paymentDate: p.paymentDate || '',
+                            note: p.note || ''
+                        }));
+                    } catch (_) {
+                        return [];
+                    }
+                })
+            );
+
+            const monthPayments = paymentLists
+                .flat()
+                .filter(p => String(p.paymentDate || '').startsWith(prefix))
+                .sort((a, b) => String(b.paymentDate).localeCompare(String(a.paymentDate)) || Number(b.id || 0) - Number(a.id || 0));
+
+            const sumFromList = monthPayments.reduce((acc, p) => acc + Number(p.amount || 0), 0);
+            const displaySum = sumFromList > 0 ? sumFromList : Number(expectedTotal || 0);
+
+            document.getElementById('repMonthDebtCollected').textContent = fmtMoney(displaySum);
+            countSub.textContent = monthPayments.length
+                ? `${monthPayments.length} ta qarz to‘lovi`
+                : 'Shu oy kassaga tushgan qarz';
+
+            if (!monthPayments.length) {
+                wrap.innerHTML = '<p class="card-sub">Tanlangan oy uchun undirilgan qarzlar yo‘q.</p>';
+                return displaySum;
+            }
+
+            wrap.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Qarzdor</th>
+                            <th>Telefon</th>
+                            <th>Undirilgan summa</th>
+                            <th>Izoh</th>
+                            <th>Sana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${monthPayments.map(p => `
+                            <tr>
+                                <td>${esc(p.debtorName)}</td>
+                                <td>${esc(p.debtorPhone)}</td>
+                                <td><span class="badge badge-green">+${fmtMoney(p.amount)}</span></td>
+                                <td>${esc(p.note) || '—'}</td>
+                                <td>${esc(p.paymentDate) || '—'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            return displaySum;
+        } catch (_) {
+            const fallback = Number(expectedTotal || 0);
+            document.getElementById('repMonthDebtCollected').textContent = fmtMoney(fallback);
+            wrap.innerHTML = '<p class="card-sub">Qarz to‘lovlari ro‘yxatini yuklab bo‘lmadi.</p>';
+            return fallback;
+        }
+    }
+
+    async function loadReports() {
+        const month = Number(document.getElementById('rMonth').value);
+        const year = Number(document.getElementById('rYear').value);
+        const wrap = document.getElementById('reportsWrap');
+
+        document.getElementById('repMonthLabel').textContent = `${MONTHS_UZ[month]} ${year}`;
+
+        try {
+            const res = await apiFetch(`${API}/api/reports/monthly?month=${month}&year=${year}`, {
+                headers: authHeaders()
+            });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Hisobotni yuklab bo‘lmadi'));
+
+            const pad = n => String(n).padStart(2, '0');
+            const lastDay = new Date(year, month, 0).getDate();
+            const salesRes = await apiFetch(`${API}/api/sales?from=${year}-${pad(month)}-01&to=${year}-${pad(month)}-${pad(lastDay)}`, {
+                headers: authHeaders()
+            });
+            const items = extractList(await readJson(salesRes), ['sales', 'items', 'content']);
+
+            const count = Number(data?.salesCount ?? items.length);
+            const profit = Number(data?.profit ?? items.reduce((a, b) => a + Number(b.profit ?? 0), 0));
+            const turnover = Number(data?.turnover ?? items.reduce((a, b) => a + Number(b.totalPrice ?? 0), 0));
+            const paidOnSales = Number(data?.paidOnSales ?? items.reduce((a, b) => a + Number(b.paidAmount ?? b.totalPrice ?? 0), 0));
+            const debtPaymentsFromApi = Number(data?.debtPayments ?? 0);
+
+            const debtCollected = await loadMonthDebtPayments(year, month, debtPaymentsFromApi);
+            const totalCashIn = Number(data?.totalCashIn ?? (paidOnSales + debtCollected));
+
+            document.getElementById('repMonthCount').textContent = count + ' ta';
+            document.getElementById('repMonthCashIn').textContent = fmtMoney(totalCashIn);
+            document.getElementById('repMonthProfit').textContent = fmtSignedMoney(profit);
+            document.getElementById('repMonthTurnover').textContent = 'Aylanma: ' + fmtMoney(turnover);
+
+            if (!items.length) {
+                wrap.innerHTML = '<p class="card-sub">Tanlangan oy uchun sotuvlar topilmadi.</p>';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mijoz</th>
+                            <th>Proba</th>
+                            <th>Gramm</th>
+                            <th>Sotilgan summa</th>
+                            <th>Foyda</th>
+                            <th>Sana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${items.map(s => {
+                const sold = Number(s.soldAmount ?? s.totalPrice ?? 0);
+                const base = Number(s.baseTotal ?? 0);
+                const p = Number(s.profit ?? (sold - base));
+                return `
+                                <tr>
+                                    <td>${esc(s.customerName) || '—'}</td>
+                                    <td><span class="badge badge-gold">${s.proba}</span></td>
+                                    <td>${s.gram} gr</td>
+                                    <td>${fmtMoney(sold)}</td>
+                                    <td style="color: ${p >= 0 ? '#34d399' : '#fb7185'}; font-weight: 700;">${fmtSignedMoney(p)}</td>
+                                    <td>${s.saleDate || '—'}</td>
+                                </tr>
+                            `;
+            }).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch (e) {
+            wrap.innerHTML = `<p style="color:#fb7185;">${e.message}</p>`;
+        }
+    }
+
+    async function checkSetup() {
+        try {
+            const res = await fetch(API + '/api/auth/setup-status');
+            const data = await readJson(res);
+            if (res.ok && data && data.needsSetup) {
+                document.getElementById('loginBox').classList.add('hidden');
+                document.getElementById('setupBox').classList.remove('hidden');
+            }
+        } catch (_) {}
+    }
+
+    async function createFirstAdmin() {
+        const msgEl = document.getElementById('setupMsg');
+        msgEl.textContent = '';
+        const password = document.getElementById('setupPass').value;
+        if (password !== document.getElementById('setupPass2').value) {
+            msgEl.textContent = 'Parollar bir xil emas';
+            return;
+        }
+        const phone = document.getElementById('setupPhone').value.trim();
+        try {
+            const res = await fetch(API + '/api/auth/setup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fullName: document.getElementById('setupName').value.trim(),
+                    phone,
+                    password
+                })
+            });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Admin yaratib bo‘lmadi'));
+
+            document.getElementById('setupBox').classList.add('hidden');
+            document.getElementById('loginBox').classList.remove('hidden');
+            document.getElementById('loginPhone').value = phone;
+            document.getElementById('loginPass').value = password;
+            ['setupName', 'setupPhone', 'setupPass', 'setupPass2'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            login();
+        } catch (e) {
+            msgEl.textContent = e.message;
+        }
+    }
+
+    function openPwModal() {
+        ['oldPw', 'newPw', 'newPw2'].forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('pwMsg').textContent = '';
+        document.getElementById('pwModal').classList.remove('hidden');
+    }
+
+    function closePwModal() {
+        document.getElementById('pwModal').classList.add('hidden');
+        ['oldPw', 'newPw', 'newPw2'].forEach(id => { document.getElementById(id).value = ''; });
+    }
+
+    async function changePassword() {
+        const msgEl = document.getElementById('pwMsg');
+        const newPassword = document.getElementById('newPw').value;
+        if (newPassword !== document.getElementById('newPw2').value) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Yangi parollar bir xil emas';
+            return;
+        }
+        try {
+            const res = await apiFetch(API + '/api/profile/password', {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify({
+                    oldPassword: document.getElementById('oldPw').value,
+                    newPassword
+                })
+            });
+            const data = await readJson(res);
+            if (!res.ok) throw new Error(errMsg(data, 'Parolni o‘zgartirib bo‘lmadi'));
+
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = 'Parol o‘zgartirildi';
+            ['oldPw', 'newPw', 'newPw2'].forEach(id => { document.getElementById(id).value = ''; });
+            setTimeout(closePwModal, 1200);
+        } catch (e) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = e.message;
+        }
+    }
+
+    if (getToken()) {
+        showApp();
+    } else {
+        checkSetup();
+    }
+</script>
+</body>
+</html>
