@@ -9,9 +9,11 @@ import java.time.LocalDate;
 public record SaleRequest(
 
         @NotBlank(message = "Mijoz ismi bo'sh bo'lmasin")
+        @Size(max = 100, message = "Mijoz ismi 100 ta belgidan oshmasin")
         String customerName,
 
         @NotBlank(message = "Mijoz telefon raqami bo'sh bo'lmasin")
+        @Size(max = 30, message = "Telefon raqam noto'g'ri")
         String customerPhone,
 
         LocalDate saleDate,
@@ -23,6 +25,7 @@ public record SaleRequest(
 
         @NotNull(message = "Gram kiritilishi shart")
         @DecimalMin(value = "0.001", message = "Gram 0 dan katta bo'lishi kerak")
+        @DecimalMax(value = "100000", message = "Gram juda katta (100 000 dan oshmasin)")
         BigDecimal gram,
 
         @NotNull(message = "1 gramm narxi kiritilishi shart")

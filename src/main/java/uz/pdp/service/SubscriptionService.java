@@ -12,18 +12,13 @@ import uz.pdp.repository.ProfileRepository;
 
 import java.time.LocalDate;
 
-/** Foydalanuvchi obunasi (srok): muddat qo'shish, sanani belgilash, bloklash */
+
 @Service
 @RequiredArgsConstructor
 public class SubscriptionService {
 
     private final ProfileRepository profileRepository;
 
-    /**
-     * Muddatga kun qo'shadi.
-     * Obuna hali tugamagan bo'lsa - tugash sanasidan boshlab (to'langan kunlar yo'qolmaydi),
-     * tugagan yoki hali faollashtirilmagan bo'lsa - bugundan boshlab hisoblanadi.
-     */
     @Transactional
     public UserResponse extend(Long id, int days) {
         Profile p = client(id);
@@ -35,7 +30,6 @@ public class SubscriptionService {
         return UserResponse.from(profileRepository.save(p));
     }
 
-    /** Tugash sanasini aniq belgilaydi (masalan, xatoni to'g'rilash uchun) */
     @Transactional
     public UserResponse setActiveUntil(Long id, LocalDate date) {
         if (date.isAfter(Profile.today().plusYears(10))) {

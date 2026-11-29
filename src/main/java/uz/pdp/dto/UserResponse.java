@@ -4,7 +4,7 @@ import uz.pdp.entity.Profile;
 
 import java.time.LocalDate;
 
-/** Admin uchun foydalanuvchilar ro'yxati (parol hech qachon qaytarilmaydi) */
+
 public record UserResponse(
         Long id,
         String fullName,

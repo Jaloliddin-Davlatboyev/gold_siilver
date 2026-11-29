@@ -13,6 +13,8 @@ import uz.pdp.exception.BadRequestException;
 import uz.pdp.exception.NotFoundException;
 import uz.pdp.repository.DebtorRepository;
 import uz.pdp.repository.SaleRepository;
+import uz.pdp.util.PhoneUtil;
+import uz.pdp.util.Rules;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -34,15 +36,11 @@ public class SaleService {
     public SaleResponse create(SaleRequest req) {
         Long ownerId = currentUser.id();
         String name = req.customerName().trim();
-        String phone = req.customerPhone().trim();
-        LocalDate saleDate = req.saleDate() == null ? LocalDate.now() : req.saleDate();
+        String phone = PhoneUtil.normalize(req.customerPhone());
+        LocalDate saleDate = req.saleDate() == null ? LocalDate.now() : Rules.checkDate(req.saleDate());
 
-        BigDecimal total = req.gram().multiply(req.pricePerGram()).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal paid = req.paidAmount() == null ? total : req.paidAmount().setScale(2, RoundingMode.HALF_UP);
-
-        if (paid.compareTo(total) > 0) {
-            throw new BadRequestException("To'langan summa umumiy summadan (" + total + ") oshib ketdi");
-        }
+        BigDecimal total = calcTotal(req);
+        BigDecimal paid = calcPaid(req, total);
 
         Sale sale = saleRepository.save(Sale.builder()
                 .ownerId(ownerId)
@@ -71,14 +69,10 @@ public class SaleService {
         Sale sale = findSale(id, ownerId);
 
         String name = req.customerName().trim();
-        String phone = req.customerPhone().trim();
-        LocalDate saleDate = req.saleDate() == null ? sale.getSaleDate() : req.saleDate();
-        BigDecimal total = req.gram().multiply(req.pricePerGram()).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal paid = req.paidAmount() == null ? total : req.paidAmount().setScale(2, RoundingMode.HALF_UP);
-
-        if (paid.compareTo(total) > 0) {
-            throw new BadRequestException("To'langan summa umumiy summadan (" + total + ") oshib ketdi");
-        }
+        String phone = PhoneUtil.normalize(req.customerPhone());
+        LocalDate saleDate = req.saleDate() == null ? sale.getSaleDate() : Rules.checkDate(req.saleDate());
+        BigDecimal total = calcTotal(req);
+        BigDecimal paid = calcPaid(req, total);
 
         removeDebt(ownerId, sale.getCustomerPhone(), sale.getTotalPrice().subtract(sale.getPaidAmount()));
 
@@ -124,6 +118,21 @@ public class SaleService {
         BigDecimal totalPaid = sales.stream().map(Sale::getPaidAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return new SaleListResponse(items, totalGram, totalPrice, totalPaid, totalPrice.subtract(totalPaid));
+    }
+
+    /** Umumiy summa: gramm x 1 gramm narxi. Kamida 10 000 so'm bo'lishi shart */
+    private BigDecimal calcTotal(SaleRequest req) {
+        BigDecimal total = req.gram().multiply(req.pricePerGram()).setScale(2, RoundingMode.HALF_UP);
+        Rules.checkAmount(total, "Sotilgan summa");
+        return total;
+    }
+
+    private BigDecimal calcPaid(SaleRequest req, BigDecimal total) {
+        BigDecimal paid = req.paidAmount() == null ? total : req.paidAmount().setScale(2, RoundingMode.HALF_UP);
+        if (paid.compareTo(total) > 0) {
+            throw new BadRequestException("To'langan summa umumiy summadan (" + total + ") oshib ketdi");
+        }
+        return paid;
     }
 
     /** Har bir nasiya qarz alohida yozuv sifatida yaratiladi (eski qarzga qo'shilmaydi) */

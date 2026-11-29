@@ -25,7 +25,7 @@ public class DebtorController {
         return ResponseEntity.ok(debtorService.getAll(q, includePaid));
     }
 
-    /** Shu telefon raqamli qarzdor bormi? Yo'q bo'lsa 204 (bo'sh javob) */
+
     @GetMapping("/by-phone")
     public ResponseEntity<DebtorResponse> byPhone(@RequestParam String phone) {
         DebtorResponse found = debtorService.findByPhone(phone);

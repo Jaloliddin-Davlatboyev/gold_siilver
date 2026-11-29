@@ -6,11 +6,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Qarzdor to'lagan pul. Oylik hisobotda "kassaga tushgan pul" to'g'ri chiqishi uchun
- * har bir to'lov sanasi bilan saqlanadi. Qarzdor o'chirilsa ham to'lov tarixi qoladi,
- * shuning uchun debtorId oddiy Long (foreign key emas).
- */
+
 @Entity
 @Table(name = "debt_payment")
 @AllArgsConstructor
@@ -24,7 +20,7 @@ public class DebtPayment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Bu yozuv qaysi foydalanuvchiga (do'konga) tegishli */
+
     @Column(name = "owner_id")
     private Long ownerId;
 

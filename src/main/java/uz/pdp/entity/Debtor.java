@@ -19,7 +19,6 @@ public class Debtor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Bu yozuv qaysi foydalanuvchiga (do'konga) tegishli */
     @Column(name = "owner_id")
     private Long ownerId;
 
@@ -29,7 +28,6 @@ public class Debtor {
     @Column(name = "phone", nullable = false)
     private String phone;
 
-    /** Hozir qolgan qarz summasi */
     @Column(name = "debt_amount", nullable = false, precision = 15, scale = 2)
     private BigDecimal debtAmount;
 

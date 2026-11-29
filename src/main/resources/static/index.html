@@ -775,6 +775,9 @@
     <!-- MAIN APP -->
     <div id="appBox" class="hidden">
 
+        <!-- OBUNA OGOHLANTIRISHI (muddat tugashiga 3 kun va undan kam qolganda) -->
+        <div id="subNotice" class="hidden" style="background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.45); color: #fbbf24; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.5;"></div>
+
         <!-- HOME PAGE -->
         <div id="homePage">
             <div class="stats-grid">
@@ -862,8 +865,8 @@
                         <input id="sCustomer" placeholder="Masalan: Ali Valiyev">
                     </div>
                     <div class="field">
-                        <label>Telefon raqami</label>
-                        <input id="sPhone" placeholder="998901112233">
+                        <label>Telefon raqami (9 ta raqam)</label>
+                        <input id="sPhone" inputmode="numeric" placeholder="901112233">
                     </div>
                     <div class="field">
                         <label>Proba tanlang</label>
@@ -933,8 +936,8 @@
                         <input id="dName" placeholder="Vali Aliyev">
                     </div>
                     <div class="field">
-                        <label>Telefon raqami</label>
-                        <input id="dPhone" placeholder="998909998877">
+                        <label>Telefon raqami (9 ta raqam)</label>
+                        <input id="dPhone" inputmode="numeric" placeholder="909998877">
                     </div>
                     <div class="field">
                         <label>Qarz summasi (so‘m)</label>
@@ -1195,6 +1198,7 @@
 <script>
     const API = '';
     const TEXNOSMART_GOLD_URL = 'https://texnosmart.uz/oltin';
+    const MIN_AMOUNT = 10000; // sotuv va yangi qarz uchun eng kam summa (so‘m)
     const MONTHS_UZ = [
         '', 'Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun',
         'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'
@@ -1342,6 +1346,15 @@
 
     function esc(v) {
         return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Telefon raqamni 9 ta raqamga keltiradi (90 111 22 33, +998901112233 ham bo‘ladi). Noto‘g‘ri bo‘lsa null.
+    function normalizePhone9(v) {
+        const raw = String(v ?? '').trim();
+        if (!/^[0-9+()\-\s]+$/.test(raw)) return null;
+        let d = raw.replace(/\D/g, '');
+        if (d.length === 12 && d.startsWith('998')) d = d.slice(3);
+        return d.length === 9 ? d : null;
     }
 
     function extractList(data, keys) {
@@ -1518,6 +1531,8 @@
 
         closePwModal();
         closeTermModal();
+        const subNotice = document.getElementById('subNotice');
+        if (subNotice) subNotice.classList.add('hidden');
 
         if (typeof message === 'string' && message) {
             showLogin(message);
@@ -1525,6 +1540,26 @@
             document.getElementById('loginMsg').textContent = '';
             showLanding();
         }
+    }
+
+    // Muddat tugashiga 3 kun yoki kam qolsa, tepada ogohlantirish chiqaradi
+    async function loadSubscriptionNotice() {
+        const box = document.getElementById('subNotice');
+        if (!box) return;
+        box.classList.add('hidden');
+        if (isAdmin()) return;
+        try {
+            const res = await apiFetch(API + '/api/profile/me', { headers: authHeaders() });
+            if (!res.ok) return;
+            const me = await readJson(res);
+            const left = me ? me.daysLeft : null;
+            if (left === null || left === undefined || left < 0 || left > 3) return;
+            const until = esc(fmtDateUz(me.activeUntil));
+            box.innerHTML = left === 0
+                ? `<strong>Diqqat!</strong> Obuna muddatingizning bugun oxirgi kuni (${until}). Ertadan tizim yopiladi. To‘lov uchun admin bilan bog‘laning.`
+                : `<strong>Diqqat!</strong> Obuna muddatingiz tugashiga <strong>${left} kun</strong> qoldi (${until} gacha). Tizim to‘xtab qolmasligi uchun oldindan to‘lov qiling.`;
+            box.classList.remove('hidden');
+        } catch (_) {}
     }
 
     function showApp() {
@@ -1538,6 +1573,7 @@
         document.getElementById('userName').textContent = localStorage.getItem('fullName') || '';
         document.getElementById('nav-users').classList.toggle('hidden', !isAdmin());
         loadGoldRates();
+        loadSubscriptionNotice();
         openMenu('home');
     }
 
@@ -1590,10 +1626,21 @@
             msgEl.textContent = 'Gramm va sotilgan summani kiriting';
             return;
         }
+        if (soldAmount < MIN_AMOUNT) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Sotilgan summa kamida 10 000 so‘m bo‘lishi kerak';
+            return;
+        }
+        const phone9 = normalizePhone9(document.getElementById('sPhone').value);
+        if (!phone9) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Telefon raqam 9 ta raqamdan iborat bo‘lishi kerak (masalan: 901112233)';
+            return;
+        }
 
         const payload = {
             customerName: document.getElementById('sCustomer').value.trim(),
-            customerPhone: document.getElementById('sPhone').value.trim(),
+            customerPhone: phone9,
             proba: Number(document.getElementById('sProba').value),
             gram: gram,
             pricePerGram: Number((soldAmount / gram).toFixed(6)),
@@ -1768,6 +1815,19 @@
             note: document.getElementById('dNote').value.trim(),
             createdDate: document.getElementById('dDate').value || null
         };
+
+        const phone9 = normalizePhone9(payload.phone);
+        if (!phone9) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Telefon raqam 9 ta raqamdan iborat bo‘lishi kerak (masalan: 901112233)';
+            return;
+        }
+        payload.phone = phone9;
+        if (!(payload.debtAmount >= MIN_AMOUNT)) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'Qarz summasi kamida 10 000 so‘m bo‘lishi kerak';
+            return;
+        }
 
         try {
             if (payload.phone) {

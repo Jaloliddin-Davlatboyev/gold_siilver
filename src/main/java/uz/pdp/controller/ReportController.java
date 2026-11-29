@@ -17,13 +17,11 @@ public class ReportController {
 
     private final ReportService reportService;
 
-    /** Oylik aylanma bo'limi: GET /api/reports/months?year=2026 (year berilmasa - joriy yil) */
     @GetMapping("/months")
     public ResponseEntity<List<MonthSummary>> months(@RequestParam(required = false) Integer year) {
         return ResponseEntity.ok(reportService.months(year == null ? LocalDate.now().getYear() : year));
     }
 
-    /** Oyni bosganda to'liq hisobot: GET /api/reports/monthly?year=2026&month=11 */
     @GetMapping("/monthly")
     public ResponseEntity<MonthlyReportResponse> monthly(@RequestParam(required = false) Integer year,
                                                          @RequestParam(required = false) Integer month) {

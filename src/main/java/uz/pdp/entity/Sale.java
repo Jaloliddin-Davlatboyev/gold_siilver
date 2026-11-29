@@ -20,7 +20,6 @@ public class Sale {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Bu yozuv qaysi foydalanuvchiga (do'konga) tegishli */
     @Column(name = "owner_id")
     private Long ownerId;
 

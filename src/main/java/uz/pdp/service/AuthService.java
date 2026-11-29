@@ -30,14 +30,20 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final CurrentUser currentUser;
+    private final LoginAttemptService loginAttempts;
 
     public AuthResponse login(LoginRequest request) {
-        Profile profile = profileRepository.findByPhone(request.phone())
-                .orElseThrow(() -> new BadCredentialsException("Telefon raqam yoki parol noto'g'ri"));
+        String phone = request.phone().trim();
 
-        if (!passwordEncoder.matches(request.password(), profile.getPassword())) {
-            throw new BadCredentialsException("Telefon raqam yoki parol noto'g'ri");
+        loginAttempts.checkNotLocked(phone);
+
+        Profile profile = profileRepository.findByPhone(phone).orElse(null);
+        if (profile == null || !passwordEncoder.matches(request.password(), profile.getPassword())) {
+            int left = loginAttempts.recordFailure(phone);
+            throw new BadCredentialsException(
+                    "Telefon raqam yoki parol noto'g'ri. Qolgan urinish: " + left);
         }
+        loginAttempts.recordSuccess(phone);
 
         String denyReason = profile.denyReason();
         if (denyReason != null) {
@@ -46,6 +52,14 @@ public class AuthService {
 
         String token = jwtService.generateToken(profile.getPhone());
         return new AuthResponse(token, profile.getFullname(), profile.getRole().name());
+    }
+
+
+    @Transactional(readOnly = true)
+    public UserResponse me() {
+        return profileRepository.findById(currentUser.id())
+                .map(UserResponse::from)
+                .orElseThrow(() -> new BadCredentialsException("Tizimga qayta kiring"));
     }
 
     public List<UserResponse> listUsers() {

@@ -21,7 +21,7 @@ import uz.pdp.service.SubscriptionService;
 import java.util.List;
 import java.util.Map;
 
-/** Faqat ROLE_ADMIN (siz) uchun: foydalanuvchilar, ularning obuna muddati va bloklash */
+
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
@@ -42,13 +42,12 @@ public class AdminController {
                 .body(Map.of("message", "Foydalanuvchi yaratildi: " + request.phone().trim()));
     }
 
-    /** Muddatga kun qo'shish (to'lov qilganda) */
     @PostMapping("/users/{id}/extend")
     public ResponseEntity<UserResponse> extend(@PathVariable Long id, @Valid @RequestBody ExtendRequest request) {
         return ResponseEntity.ok(subscriptionService.extend(id, request.days()));
     }
 
-    /** Tugash sanasini aniq belgilash */
+
     @PutMapping("/users/{id}/active-until")
     public ResponseEntity<UserResponse> setActiveUntil(@PathVariable Long id,
                                                        @Valid @RequestBody ActiveUntilRequest request) {

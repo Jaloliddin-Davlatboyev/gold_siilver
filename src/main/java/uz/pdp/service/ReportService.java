@@ -32,7 +32,7 @@ public class ReportService {
     private final DebtorRepository debtorRepository;
     private final CurrentUser currentUser;
 
-    /** To'liq oylik hisobot */
+
     @Transactional(readOnly = true)
     public MonthlyReportResponse monthly(int year, int month) {
         Long ownerId = currentUser.id();
@@ -83,7 +83,6 @@ public class ReportService {
         );
     }
 
-    /** Oylik aylanma bo'limi: tanlangan yilning 12 oyi (oylarni solishtirish uchun) */
     @Transactional(readOnly = true)
     public List<MonthSummary> months(int year) {
         if (year < 2000 || year > 2999) {

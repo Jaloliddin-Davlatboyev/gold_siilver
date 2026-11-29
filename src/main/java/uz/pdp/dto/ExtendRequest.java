@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
-/** Obunaga necha kun qo'shish */
+
 public record ExtendRequest(
 
         @NotNull(message = "Kun soni kiritilishi shart")

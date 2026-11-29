@@ -11,11 +11,14 @@ import uz.pdp.exception.BadRequestException;
 import uz.pdp.exception.NotFoundException;
 import uz.pdp.repository.DebtPaymentRepository;
 import uz.pdp.repository.DebtorRepository;
+import uz.pdp.util.PhoneUtil;
+import uz.pdp.util.Rules;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -41,16 +44,28 @@ public class DebtorService {
     /** Shu telefon raqamli oxirgi qarz yozuvini qaytaradi (qo'shishdan oldin ogohlantirish uchun) */
     @Transactional(readOnly = true)
     public DebtorResponse findByPhone(String phone) {
-        return debtorRepository.findFirstByOwnerIdAndPhoneOrderByIdDesc(currentUser.id(), phone.trim())
-                .map(DebtorResponse::from)
-                .orElse(null);
+        String normalized;
+        try {
+            normalized = PhoneUtil.normalize(phone);
+        } catch (BadRequestException e) {
+            return null;
+        }
+        Long ownerId = currentUser.id();
+        // eski yozuvlar 998 bilan (12 ta raqam) saqlangan bo'lishi mumkin
+        Optional<Debtor> found = debtorRepository.findFirstByOwnerIdAndPhoneOrderByIdDesc(ownerId, normalized);
+        if (found.isEmpty()) {
+            found = debtorRepository.findFirstByOwnerIdAndPhoneOrderByIdDesc(ownerId, "998" + normalized);
+        }
+        return found.map(DebtorResponse::from).orElse(null);
     }
 
     @Transactional
     public DebtorResponse create(DebtorRequest req) {
         Long ownerId = currentUser.id();
-        String phone = req.phone().trim();
+        String phone = PhoneUtil.normalize(req.phone());
         BigDecimal amount = req.debtAmount().setScale(2, RoundingMode.HALF_UP);
+        Rules.checkAmount(amount, "Qarz summasi");
+        LocalDate createdDate = req.createdDate() == null ? LocalDate.now() : Rules.checkDate(req.createdDate());
 
         Debtor debtor = debtorRepository.save(Debtor.builder()
                 .ownerId(ownerId)
@@ -58,7 +73,7 @@ public class DebtorService {
                 .phone(phone)
                 .debtAmount(amount)
                 .note(req.note())
-                .createdDate(req.createdDate() == null ? LocalDate.now() : req.createdDate())
+                .createdDate(createdDate)
                 .build());
         return DebtorResponse.from(debtor);
     }
@@ -67,7 +82,9 @@ public class DebtorService {
     public DebtorResponse update(Long id, DebtorRequest req) {
         Long ownerId = currentUser.id();
         Debtor debtor = find(id, ownerId);
-        String phone = req.phone().trim();
+        String phone = PhoneUtil.normalize(req.phone());
+        BigDecimal newAmount = req.debtAmount().setScale(2, RoundingMode.HALF_UP);
+        Rules.checkMax(newAmount, "Qarz summasi");
 
         boolean duplicatePhone = debtorRepository.findByOwnerIdAndPhone(ownerId, phone)
                 .stream()
@@ -78,10 +95,10 @@ public class DebtorService {
 
         debtor.setFullName(req.fullName().trim());
         debtor.setPhone(phone);
-        debtor.setDebtAmount(req.debtAmount().setScale(2, RoundingMode.HALF_UP));
+        debtor.setDebtAmount(newAmount);
         debtor.setNote(req.note());
         if (req.createdDate() != null) {
-            debtor.setCreatedDate(req.createdDate());
+            debtor.setCreatedDate(Rules.checkDate(req.createdDate()));
         }
         return DebtorResponse.from(debtorRepository.save(debtor));
     }
@@ -102,7 +119,7 @@ public class DebtorService {
                 .debtorName(debtor.getFullName())
                 .debtorPhone(debtor.getPhone())
                 .amount(amount)
-                .paymentDate(req.paymentDate() == null ? LocalDate.now() : req.paymentDate())
+                .paymentDate(req.paymentDate() == null ? LocalDate.now() : Rules.checkDate(req.paymentDate()))
                 .note(req.note())
                 .build());
 
