@@ -1,5 +1,7 @@
 package uz.pdp.service;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -31,6 +33,10 @@ public class AuthService {
     private final JwtService jwtService;
     private final CurrentUser currentUser;
     private final LoginAttemptService loginAttempts;
+    private final SetupGuard setupGuard;
+
+    @PersistenceContext
+    private EntityManager em;
 
     public AuthResponse login(LoginRequest request) {
         String phone = request.phone().trim();
@@ -89,10 +95,28 @@ public class AuthService {
         return profileRepository.count() == 0;
     }
 
-    public synchronized void createFirstAdmin(SetupRequest req) {
+    public boolean setupEnabled() {
+        return setupGuard.isEnabled();
+    }
+
+    /**
+     * Birinchi admin: faqat baza bo'sh bo'lganda va to'g'ri SETUP_KEY bilan.
+     * Ikki so'rov bir vaqtda kelsa ham faqat bittasi o'tadi (bazadagi advisory lock).
+     */
+    @Transactional
+    public void createFirstAdmin(SetupRequest req) {
         if (profileRepository.count() > 0) {
             throw new BadRequestException("Tizim allaqachon sozlangan");
         }
+
+        setupGuard.verify(req.setupKey());
+
+        // Parallel so'rovlar navbatga turadi; tranzaksiya tugaganda qulf o'zi ochiladi
+        em.createNativeQuery("select pg_advisory_xact_lock(727001)").getSingleResult();
+        if (profileRepository.count() > 0) {
+            throw new BadRequestException("Tizim allaqachon sozlangan");
+        }
+
         profileRepository.save(Profile.builder()
                 .fullname(req.fullName().trim())
                 .phone(req.phone().trim())

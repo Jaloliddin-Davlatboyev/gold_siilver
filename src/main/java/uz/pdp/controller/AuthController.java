@@ -30,7 +30,9 @@ public class AuthController {
 
     @GetMapping("/setup-status")
     public ResponseEntity<Map<String, Boolean>> setupStatus() {
-        return ResponseEntity.ok(Map.of("needsSetup", authService.needsSetup()));
+        return ResponseEntity.ok(Map.of(
+                "needsSetup", authService.needsSetup(),
+                "setupEnabled", authService.setupEnabled()));
     }
 
     @PostMapping("/setup")

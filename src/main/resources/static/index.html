@@ -760,12 +760,16 @@
                 <input id="setupPhone" placeholder="998901234567" autocomplete="off">
             </div>
             <div class="field">
-                <label>Parol (kamida 6 ta belgi)</label>
+                <label>Parol (kamida 10 ta belgi)</label>
                 <input id="setupPass" type="password" autocomplete="new-password">
             </div>
             <div class="field">
                 <label>Parolni takrorlang</label>
                 <input id="setupPass2" type="password" autocomplete="new-password">
+            </div>
+            <div class="field">
+                <label>Sozlash kaliti (serverdagi SETUP_KEY)</label>
+                <input id="setupKey" type="password" autocomplete="off">
             </div>
             <button class="btn btn-gold" onclick="createFirstAdmin()">Admin yaratish</button>
             <div id="setupMsg" class="msg" style="color: var(--danger);"></div>
@@ -2379,6 +2383,10 @@
                 document.getElementById('loginBox').classList.add('hidden');
                 document.getElementById('guestHeaderActions').classList.add('hidden');
                 document.getElementById('setupBox').classList.remove('hidden');
+                if (data.setupEnabled === false) {
+                    document.getElementById('setupMsg').textContent =
+                        'Serverda SETUP_KEY sozlanmagan. Avval uni serverga qo‘shing.';
+                }
             }
         } catch (_) {}
     }
@@ -2399,7 +2407,8 @@
                 body: JSON.stringify({
                     fullName: document.getElementById('setupName').value.trim(),
                     phone,
-                    password
+                    password,
+                    setupKey: document.getElementById('setupKey').value.trim()
                 })
             });
             const data = await readJson(res);
@@ -2409,7 +2418,7 @@
             document.getElementById('loginBox').classList.remove('hidden');
             document.getElementById('loginPhone').value = phone;
             document.getElementById('loginPass').value = password;
-            ['setupName', 'setupPhone', 'setupPass', 'setupPass2'].forEach(id => {
+            ['setupName', 'setupPhone', 'setupPass', 'setupPass2', 'setupKey'].forEach(id => {
                 document.getElementById(id).value = '';
             });
             login();
